@@ -1,0 +1,52 @@
+{% extends "layout1.html" %}
+{% load static %}
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/profilePage.css' %}">
+{% endblock%}
+{% block content %}
+    <div class="profile_header">
+        <p id="id" style="display: none;">{{ id }}</p>
+        <img src="{{ profile.url }}" alt="">
+        <p class="profile-name">{{ firstname}} {{middlename}} {{lastname}}</p>
+            <input class="profile" type="file" name="profile" placeholder="change profile" style="width: 90px;" title="Porfile" id="profile"/>
+        
+        <div class="small-data">
+            <p>Jowa: {{ jowa.firstname | default:"wala" }} {{ jowa.middlename | default:"wala" }} {{ jowa.lastname | default:"wala" }}</p>
+        </div>
+    <a style="color: black;" href="{% url 'login' %}">Logout</a>
+    </div>
+ 
+    <script>
+        const profile = document.getElementById("profile")
+
+        async function submit(){
+            const formData = new FormData()
+            formData.append("file")
+        }
+        async function changeProfile(img){
+            const formData = new FormData()
+            formData.append("id", document.getElementById("id").innerText)
+            formData.append("file", img)
+            try {
+                    await fetch("http://127.0.0.1:8000/schedule/profile/",{
+                        method:'POST',
+                        body:formData
+                    })
+                alert("PROFILE UPDATE SUCCESS!")
+                window.location.href = "/schedule/profile"
+            } catch (error) {
+                alert(error)
+            }
+        }  
+
+        profile.addEventListener("change", e=>{
+           let isConfirm = confirm("Are you sure, your want to change you profile?")
+           if(isConfirm){
+            changeProfile(e.target.files[0])    
+            
+            }         
+            
+            // console.log(e.target.files[0])
+        })
+    </script>
+{% endblock %}

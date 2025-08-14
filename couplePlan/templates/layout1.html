@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width='device-width', initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/layout1.css' %}">
+       {% block link %}
+    {% endblock %}
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <h1> Couple App</h1>
+        </div>
+        <ul>
+            
+          {% if jowa  %}
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'requestViews' %}">
+                {% if len %}
+                <span style="color:red; font-size:1.2rem; font-weight:bold">({{ len }}) </span>
+                {% endif %}
+                Request </a></li>
+            <li>
+                {% if profile %}
+                    <img src="{{ profile.url }}" alt="" class="img-head">
+                {% endif %}
+                <a href="{% url 'profilePage' %}">{{ username }}</a>
+            </li>
+          {% endif %}
+          {% if not jowa  %}
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'findPartnerPage' %}">Find Partner</a></li>
+              <li><a href="{% url 'profilePage' %}">{{ firstname }} {{ middlename }} {{ lastname }}</a></li>
+          {% endif %}
+        </ul>
+    </nav>
+    {% block content %}
+    {% endblock  %}
+
+    {% block script %}
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+@font-face {
+    font-family: 'promtMid';
+    src: url('./../fonts/prompt/Prompt-Bold.ttf');
+}
+@font-face {
+    font-family: 'work';
+    src: url('./../fonts//WorkSans-Regular.ttf');
+}
+
+body{
+  width: 100%;
+  height: 100vh;
+}
+.container{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* border: 1px solid red; */
+    width: 50%;
+}
+
+h1{
+    font-size: 1.4rem;
+    font-family: 'work';
+    color: rgb(40, 40, 40);
+    font-weight: bold;
+    margin-top: 10px;
+
+}

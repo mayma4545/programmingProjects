@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <meta charset="UTF-8" />
+    <title>Search Activity by Code</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/pagasa-logo.png' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="instructions" style="margin-top: 32px; text-align:center;">
+            <h2>Find Your Activity</h2>
+            <form method="post" style="margin: 0 auto; max-width: 350px;">
+                {% csrf_token %}
+                <input type="text" name="search_code" class="details-input details-full" placeholder="Enter your unique code" style="text-align:center; font-size:1.2em; margin-bottom: 12px;" required>
+                <button type="submit" class="submit-btn" style="width:100%;">Search</button>
+            </form>
+            {% if code and not activity %}
+                <div style="color:#d32f2f; margin-top:12px;">No activity found for code: <b>{{ code }}</b></div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    background: rgb(233, 231, 231);
+    height: 200vh;
+}
+.container{
+    position: relative;
+}
+.sidebar{
+    position: fixed;
+    top:0;
+    bottom: 0;
+    height: 100vh;
+    width: 20%;
+    background-color: rgb(42, 42, 174);
+    box-shadow: 0 5px 10px rgb(71, 71, 71);
+    overflow-x: hidden;
+}
+.sidebar h1{
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-top: 10px;
+    margin-bottom: 50px;
+}
+.sidebar-menu{
+    color:white;
+    width: 100%;
+    font-size: 1.6rem;
+    margin-block: 5px;
+    text-align: center;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 100ms ease-in;
+}
+.sidebar-menu:hover{
+    background-color: rgb(78, 78, 240);
+}
+.sidebar-menu:active{
+    color:red;
+    transform: scale(1.1);
+}

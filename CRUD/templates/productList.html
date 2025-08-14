@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/productList.css'%}">
+{% endblock  %}
+
+{% block content %}
+   <div class="container">
+        <h2>Product List</h2>
+        <table>
+            <thead>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Type</th>
+                <th>Stock</th>
+                <th>Price</th>
+                <th>Option 1</th>
+                <th>Option 2</th>
+            </thead>
+         {% for item in products  %}
+         <tr>
+            <td>{{item.id}}</td>
+            <td>{{item.productName}}</td>
+            <td>{{item.productType}}</td>
+            <td>{{item.quantity}}</td>
+            <td>{{item.price}}</td>
+            <td class='center'>
+               <form action="{% url 'delete' item.id %}" method="post"> {% csrf_token %}<button>delete</button></form>
+            </td>
+            <td class='center'>
+               <form action="{% url 'update' item.id %}" method="get">
+                {% csrf_token %}
+                <button>update</button>
+               </form>
+            </td>
+        </tr>
+         {% endfor %}
+        </table>
+   </div>
+{% endblock  %}

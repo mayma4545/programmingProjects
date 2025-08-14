@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <meta charset="UTF-8" />
+    <title>DETAILS OF ACTIVITY</title>
+    <link rel="stylesheet" href="{% static 'css/sectionstyle.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detailstyle.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/pagasa-logo.png' %}">
+
+</head>
+<body>
+    <div class="focasting-section">
+      <div class="detact">DETAILS OF ACTIVITY</div>  
+    </div>
+    <a href="javascript:history.back()" class="back-btn">&larr; Back</a>
+    <div class="container">
+        <div class="header-banner">
+            <img src="{% static 'img/pagasa-logo.png' %}" alt="PAGASA Logo" width="100">
+            <div class="header-text">
+                <h1>PAGASA <span class="year">2025</span></h1>
+                <h2>VPRSD ACTIVITIES</h2>
+                <p class="subtitle">MONTHLY ACTIVITY DOCUMENTATION</p>
+            </div>
+        </div>
+        <div id="datetime" style="color: #1976d2; font-size 30px"></div>
+        <div class="details-context" style="color: #1976d2;">
+            <span><strong>Station:</strong> {{ station|default:'-' }}</span> |
+            <span><strong>Section:</strong> {{ section|default:'-' }}</span> |
+            <span><strong>Type:</strong> {{ type|default:'-' }}</span>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="details-form">
+                <div class="details-row">
+                    <input type="date" class="details-input details-date" id="start-date" name="start_date" placeholder="MM/DD/YYYY" value="{{ today|date:'Y-m-d' }}">
+                    <span class="details-dash">-</span>
+                    <input type="date" class="details-input details-date" id="end-date" name="end_date" placeholder="MM/DD/YYYY" value="{{ today|date:'Y-m-d' }}">
+                </div>
+                <div class="details-label-row">
+                    <span class="details-label">START DATE</span>
+                    <span class="details-label">END DATE</span>
+                </div>
+                <div class="details-row">
+                    <div class="warning" id="start-date-warning" style="display:none;color:#d32f2f;font-size:0.95em;">Please enter a valid date.</div>
+                    <div class="warning" id="end-date-warning" style="display:none;color:#d32f2f;font-size:0.95em;">End date cannot be before start date.</div>
+                </div>
+                <span class="details-label details-label-left">SPECIAL DATES :</span>
+                <input type="text" class="details-input details-full" id="special-dates" name="special_dates" placeholder="ex. June 13, 15, 16, 18, 20, 2025" value="{{ form.special_dates.value|default:'' }}">
+                <span class="details-label details-label-left">TITLE :</span>
+                <input type="text" class="details-input details-full" name="title" placeholder="">
+                <span class="details-label details-label-left">VENUE :</span>
+                <input type="text" class="details-input details-full" name="venue" placeholder="">
+                <span class="details-label details-label-left">VPRSD PERSONNEL :</span>
+                <input type="text" class="details-input details-full" name="personnel" placeholder="ex. P. Dela Cruz">
+                <span class="details-label details-label-left">PARTNER CLIENT/ BENEFICIARY:</span>
+                <input type="text" class="details-input details-full" name="beneficiary" placeholder="ex. Pipoy Dela Cruz">
+                <div class="details-participants-label">NUMBER OF PARTICIPANTS</div>
+                <div class="details-row">
+                    <input type="text" class="details-input details-participant" id="male-participants" name="male_participants" placeholder="">
+                    <input type="text" class="details-input details-participant" id="female-participants" name="female_participants" placeholder="">
+                </div>
+                <div class="details-label-row">
+                    <span class="details-label male-label">MALE</span>
+                    <span class="details-label female-label">FEMALE</span>
+                </div>
+                <div class="details-row">
+                    <div class="warning" id="male-warning" style="display:none;color:#d32f2f;font-size:0.95em;">Please enter a valid number.</div>
+                    <div class="warning" id="female-warning" style="display:none;color:#d32f2f;font-size:0.95em;">Please enter a valid number.</div>
+                </div>
+                <div style="text-align:right; margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="submit" class="submit-btn" name="submit_details">Submit Details</button>
+                    <button type="submit" class="submit-btn" name="submit_photos">Submit Photos &rarr;</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="{% static 'js/dates.js' %}"></script>
+    <script src="{% static 'js/details-validate.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+:root{
+    --primary-color:  rgb(184, 12, 12);
+}
+
+*{
+    padding:0;
+    margin: 0;
+    box-sizing: border-box;
+    outline: 0;
+}
+body{
+    background-color: var(--primary-color);
+    height: 100vh;
+    margin: 5px;
+}
+
+.login_form{
+    position:relative;
+    top: 100px;
+    border-radius:10px ;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width:30%;
+    height: 50vh;
+    background-color: rgb(252, 252, 252);
+    padding:20px;
+    gap:5px
+}
+.login_form input{
+    width: 100%;
+    padding: 10px;
+    border: 0px inset black;
+    background-color: rgb(212, 212, 212);
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+input:hover{
+    box-shadow: 0 0 5px rgb(248, 183, 183);
+}
+.form_head{
+    text-align: center;
+}
+.form_head h1{
+    font-size: 1.5rem;
+}
+button{
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    padding:10px;
+    border-radius: 10px;
+    border:0;
+    background: var(--primary-color);
+    color: white;
+}

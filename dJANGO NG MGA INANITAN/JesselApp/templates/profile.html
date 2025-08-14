@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/profilePage.css' %}">
+{% endblock%}
+{% block content %}
+    <div class="profile_header">
+        <p id="id" style="display: none;">{{ id }}</p>
+        <img src="{{ profile.url }}" alt="">
+        <p class="profile-name">{{ firstname}} {{middlename}} {{lastname}}</p>
+            <input class="profile" type="file" name="profile" placeholder="change profile" style="width: 90px;" title="Porfile" id="profile"/>
+   
+    </div>
+ 
+    <script>
+        const profile = document.getElementById("profile")
+
+        async function submit(){
+            const formData = new FormData()
+            formData.append("file")
+        }
+        async function changeProfile(img){
+            const formData = new FormData()
+            formData.append("id", document.getElementById("id").innerText)
+            formData.append("file", img)
+            try {
+                    await fetch("http://localhost:8000/profile/",{
+                        method:'POST',
+                        body:formData
+                    })
+                alert("PROFILE UPDATE SUCCESS!")
+                window.location.href = "/profile"
+            } catch (error) {
+                 window.location.href = "/profile"
+            }
+        }  
+
+        profile.addEventListener("change", e=>{
+           let isConfirm = confirm("Are you sure, you want to change you profile?")
+           if(isConfirm){
+            changeProfile(e.target.files[0])    
+            
+            }         
+            
+            // console.log(e.target.files[0])
+        })
+    </script>
+{% endblock %}

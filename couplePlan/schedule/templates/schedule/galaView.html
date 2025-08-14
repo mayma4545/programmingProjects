@@ -1,0 +1,30 @@
+{% extends "layout1.html" %}
+{% load static %}
+
+{% block link%}
+    <link rel="stylesheet" href="{% static 'css/gala.css'%}">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        
+        <h1>Tara Gala?</h1>
+        <form method="post">
+            {% csrf_token %}
+            <img class="bear" src="{% static 'images/mimibubu.gif'%}" alt="">
+            <div class="inputContainer">
+                <label for="location">Location</label>
+                <input type="text" name="location" autocomplete="on">
+            </div>
+            <div class="inputContainer">
+                <label for="location">When</label>
+                <input type="date" name="when">
+            </div>
+            <div class="inputContainer">
+                <label for="message">message</label>
+                <textarea name="message" class="input"></textarea>
+            </div>
+            <button type="submit">Submit request</button>
+        </form>
+    </div>
+{% endblock %}

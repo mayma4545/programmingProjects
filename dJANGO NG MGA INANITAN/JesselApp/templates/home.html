@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/homepage.css' %}">
+{% endblock %}
+
+{% block title %}
+    homepage
+{% endblock %}
+
+{% block content %}
+ 
+        <div class="headMessage">
+            <h1 class='head-message-text'>About me</h1>
+        </div>
+        <div class="h1"></div>
+        <div class="categories">
+            <div class="box">
+                <h1>Favorite Foods</h1>
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo consequatur facilis dolorum non doloremque aspernatur asperiores quas autem officia expedita?</p>
+                </div>
+                <a href="{% url 'food'%}">Check</a>
+                <img src="{% static 'images/food.gif'%}" alt="">
+                <div class="overlay"></div>
+               
+            </div>
+            <div class="box">
+                <h1>Hobbies</h1>
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo consequatur facilis dolorum non doloremque aspernatur asperiores quas autem officia expedita?</p>
+                </div>
+                <a href="{% url 'hobbies'%}">Check</a>
+                <img src="{% static 'images/sleep.gif'%}" alt="">
+                <div class="overlay"></div>
+            </div>
+            <div class="box">
+                <h1>Crush</h1>
+                <div class="content">
+                    <p>hmmmm.</p>
+                </div>
+                <a href="{% url 'crush'%}">Check</a>
+                <img src="{% static 'images/crushBox.gif'%}" alt="">
+                <div class="overlay"></div>
+            </div>
+         
+        </div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+body{
+    background-color: aliceblue;
+}
+
+.profile{
+   
+}
+
+img{
+    border: non;
+}
+
+.profile_header{
+    position: relative;
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+    height: 40vh;
+    border-bottom: 1px solid rgb(157, 154, 154);
+    margin-inline: 250px;
+}
+.profile_header img{
+    width: 100px;
+    height: 100px;
+    border: 1px solid black;
+    border-radius: 100px;
+}
+.profile-name{
+    margin-top: 10px;
+    text-align: center;
+}
+
+.small-data{
+    position: absolute;
+    bottom: 5px;
+    left: 30%;
+    margin-top: 10px;
+    transform: translateX(-60px);
+    /* border: 1px solid red; */
+    }
+.small-data p{
+    font-size: 0.9rem;
+}
+

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+<body>
+    <div class="container">
+        
+        <div class="login_form">
+            <div class="form_head">
+                <h1>Please Login</h1>
+            </div>
+            <form action="" method="post">
+                <% if(locals.notLogin || locals.error){ %>
+                <h1>no uch user</h1>
+                <% } %>
+                <input id="loginInput" class="loginInput" placeholder="username" name="username" required>
+                <input type="password" id="passwordInput" class="passwordInput" placeholder="password" name="password" required>
+                <button>Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

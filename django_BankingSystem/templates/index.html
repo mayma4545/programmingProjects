@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/adduser.css' %}">
+{% endblock  %}
+
+{% block content %}
+    <div class="container">
+       {% if isSuccess %}
+            <div class="success">
+                <h2>Successfully added</h2>
+            </div>
+       {% endif %}
+       {% if isExist %}
+       <div class="success im">
+           <h2>This Account was Already Added</h2>
+       </div>
+     {% endif %}
+        <h1>Add User</h1>
+        <form action="{% url 'home' %}" method="post">
+            {% csrf_token %}
+            <div class="inputContainer">
+                <label for="accountNumber">Account Number:</label>
+                <input type="number" name="accountNumber" maxlength="4">
+            </div>
+            <div class="inputContainer">
+                <label for="fullname">Fullname:</label>
+                <input type="text" name="fullname">
+            </div>
+            <div class="inputContainer">
+                <label for="address">Address:</label>
+                <input type="text" name="address">
+            </div>
+            <div class="inputContainer">
+                <label for="Balance">Gender:</label>
+               <select name="gender" id="">
+                    <option value="male">Male</option>
+                    <option value="Female">Female</option>
+               </select>
+            </div>
+            <div class="inputContainer">
+                <label for="Balance">Initial Balance:</label>
+                <input type="number" name="balance" >
+            </div>
+            <Button>Add Accountt</Button>
+        </form>
+    </div>
+{% endblock  %}

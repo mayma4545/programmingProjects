@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% endblock  %}
+
+{% block content %}
+
+   {% if product %}
+   <div class="container">
+    <h2>Update Product</h2>
+    <form action="{% url 'update' product.id %}" method="post">
+        {% csrf_token %}
+        <div class="inputContainer">
+            <label for="productName">Product Name:</label>
+            <input type="text" name="productName" value='{{product.productName}}'>
+        </div>
+        <div class="inputContainer">
+            <label for="productName">Product Type:</label>
+            <select name="productType" id="" >
+                <option selected disabled value="{{product.productType}}">{{product.productType}}</option>
+                <option value="electronics">Electronics</option>
+                <option value="groceries">Groceries</option>
+                <option value="clothing and accessories">Clothing and Accessories</option>
+                <option value="beauty and personal Care">Beauty and Personal Care</option>
+            </select>
+        </div>
+        <div class="inputContainer">
+            <label for="productName">Price:</label>
+            <input type="number" name="price" value="{{product.price}}">
+        </div>
+        <div class="inputContainer">
+            <label for="productName">Quantity:</label>
+            <input type="number" name="quantity" value="{{product.quantity}}">
+        </div>
+        <button>Submit</button>
+    </form>
+</div>
+   
+   {% else %}
+   <div class="container">
+    <h2>Add Product</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="inputContainer">
+            <label for="productName">Product Name:</label>
+            <input type="text" name="productName">
+        </div>
+        <div class="inputContainer">
+            <label for="productName">Product Type:</label>
+            <select name="productType" id="">
+                <option selected disabled>--select here--</option>
+                <option value="electronics">Electronics</option>
+                <option value="groceries">Groceries</option>
+                <option value="clothing and accessories">Clothing and Accessories</option>
+                <option value="beauty and personal Care">Beauty and Personal Care</option>
+            </select>
+        </div>
+        <div class="inputContainer">
+            <label for="productName">Price:</label>
+            <input type="number" name="price">
+        </div>
+        <div class="inputContainer">
+            <label for="productName">Quantity:</label>
+            <input type="number" name="quantity">
+        </div>
+        <button>Submit</button>
+    </form>
+</div>
+   {% endif %}
+{% endblock  %}

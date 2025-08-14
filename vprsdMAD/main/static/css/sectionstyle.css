@@ -1,0 +1,227 @@
+.navbar a:hover {
+  background-color: darkblue;
+  color: black;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: whitesmoke;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('../img/pagasa-logo.png') no-repeat center center;
+  background-size: cover;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.title-group h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: black;
+}
+
+.forcasting-section {
+  margin-bottom: 20px;
+  order: 1;
+}
+
+.forcasting-label {
+  font-weight: bold;
+  color: #007ac2;
+  letter-spacing: 15px;
+  font-size: 1.3rem;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  order: 2;
+}
+
+.card {
+  background: #ffffff;
+  color: #007ac2;
+  text-align: left;
+  font-weight: bold;
+  height: 150px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.card, .card:link, .card:visited, .card:hover, .card:active {
+  text-decoration: none;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+}
+
+.container, .header, .instructions, .station-section, .cards, .card {
+  position: relative;
+  z-index: 1;
+}
+
+.header-banner {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: #007ac2;
+  gap: 20px;
+  justify-content: flex-start;
+  order: 3;
+}
+
+.header-logo {
+  width: auto;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.header-logo img {
+  height: 48px;
+  margin-right: 10px;
+  width: auto;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-text h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.header-text .year {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.header-text h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0px 0 0 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.header-text .subtitle {
+  font-size: 0.85rem;
+  margin: 0px 0 0 0;
+  text-transform: uppercase;
+  color: #007ac2;
+}
+
+.back-btn {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  background-color: darkblue;
+  padding: 16px 28px 16px 18px;
+  border-radius: 0 0 16px 0;
+  z-index: 1000;
+  color: white;
+  font-size: 18px;
+  font-family: 'Segoe UI', sans-serif;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+  display: inline-block;
+}
+
+.back-btn:hover {
+  background-color: #005fa3;
+  color: #e0f2ff;
+}
+
+.otherdetails-btn {
+  display: inline-block;
+  margin: 0;
+  margin-bottom: 20px;
+  padding: 12px 28px;
+  background: #007ac2;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.otherdetails-btn:hover {
+  background: #005fa3;
+  color: #e0f2ff;
+}

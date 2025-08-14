@@ -1,0 +1,64 @@
+@font-face {
+    font-family: 'promtMid';
+    src: url('./../fonts/prompt/Prompt-Bold.ttf');
+}
+@font-face {
+    font-family: 'work';
+    src: url('./../fonts//WorkSans-Regular.ttf');
+}
+
+body{
+    height: 100vh;
+    width: 100%;
+}
+
+.container{
+    flex: 1;
+}
+.container h1{
+    font-family: 'promtMid';
+    text-align: center;
+    padding: 20px;
+    color: rgb(57, 56, 56);
+    font-size: 2rem;
+}
+
+.bear{
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+form{
+    position: relative;
+    width: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    /* border: 1px solid red; */
+    padding-inline: 10px;
+}
+
+.inputContainer{
+    width: 100%;
+    margin-top: 10px;
+}
+
+.inputContainer input, .input{
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 10px;
+}
+
+form button{
+    position: relative;
+    left: 80%;
+    padding: 10px;
+    background-color: rgb(81, 44, 116);
+    color: white;
+    border: none;
+    outline: none;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-family: 'work';
+}

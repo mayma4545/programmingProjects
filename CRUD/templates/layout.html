@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    {% block link %}
+    {% endblock  %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <div class="header">
+        <h2>Edgar inventory system</h2>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'productList' %}">Product List</a></li>
+        </ul>
+    </div>
+    {% if isSuccess %}
+        <div class="success">
+            <h1>Product was Added</h1>
+        </div>
+    {% endif %}
+
+    {% block content  %}
+    {% endblock  %}
+</body>
+</html>

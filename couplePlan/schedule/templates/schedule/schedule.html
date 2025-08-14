@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    schedule
+{% endblock %}
+
+{% block content %}
+    <h1>This is schedule</h1>
+    {% for user in users%}
+        <p>{{ user.date }}</p>
+    {% endfor %}
+{% endblock%}

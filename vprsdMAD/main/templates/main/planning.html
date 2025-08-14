@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Forecasting</title>
+    <link rel="stylesheet" href="{% static 'css/sectionstyle.css' %}">
+        <link rel="icon" type="image/png" href="{% static 'img/pagasa-logo.png' %}">
+ 
+
+</head>
+<body>
+    <a href="{% url 'home' %}" class="back-btn">&larr; Back</a>
+    <div class="container">
+    <div class="header-banner">
+      <img src="{% static 'img/pagasa-logo.png' %}" alt="PAGASA Logo" width="100">
+      <div class="header-text">
+        <h1>PAGASA <span class="year">2025</span></h1>
+        <h2>VPRSD ACTIVITIES</h2>
+        <p class="subtitle">MONTHLY ACTIVITY DOCUMENTATION</p>
+      </div>
+    </div>
+    <div class="section-context" style="margin: 10px 0; text-align: center; font-weight: 500; color: #1976d2;">
+      <span>Station: {{ station|default:'-' }}</span> |
+      <span>Section: {{ section|default:'-' }}</span>
+    </div>
+    <div id="datetime" style="position: absolute; top: 20px; right: 40px; font-size: 1.1em; font-weight: 500;"></div>
+    <div class="focasting-section">
+      <div class="forcasting-label">PLANNING</div>  
+    </div>
+    <div class="cards">
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">EVENT</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">LECTURE</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">TRAINING</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">MAINTENANCE</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">MEETING</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">PROJECT</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">TOUR</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">PDRA/WEATHER BRIEFING</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">SEMINAR/ CONFERENCE</a>
+      <a href="{% url 'details' %}" class="card activity-link" data-section="PLANNING">GAD ACTIVITIES</a>
+    </div>
+    <a href="{% url 'details' %}" class="otherdetails-btn activity-link" data-section="PLANNING">Other</a>
+    </div>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

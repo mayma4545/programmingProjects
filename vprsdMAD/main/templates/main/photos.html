@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <meta charset="UTF-8" />
+    <title>DETAILS OF ACTIVITY</title>
+    <link rel="stylesheet" href="{% static 'css/sectionstyle.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detailstyle.css' %}">
+    <link rel="stylesheet" href="{% static 'css/submit.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/pagasa-logo.png' %}">
+</head>
+<body>
+    <div class="focasting-section">
+      <div class="detact">DETAILS OF ACTIVITY</div>  
+    </div>
+    <a href="javascript:history.back()" class="back-btn">&larr; Back</a>
+    <div class="container">
+        <div class="header-banner">
+            <img src="{% static 'img/pagasa-logo.png' %}" alt="PAGASA Logo" width="100">
+            <div class="header-text">
+                <h1>PAGASA <span class="year">2025</span></h1>
+                <h2>VPRSD ACTIVITIES</h2>
+                <p class="subtitle">MONTHLY ACTIVITY DOCUMENTATION</p>
+            </div>
+        </div>
+        <div id="datetime" style="position: absolute; top: 20px; right: 40px; font-size: 1.1em; font-weight: 500;"></div>
+        
+        <div class="details-form">
+            <span class="details-label details-label-left">REMARKS</span>
+            <textarea class="details-remarks"></textarea>
+            <div class="details-row" style="margin-top: 18px;">
+                <input type="date" class="details-input details-date" id="start-date" name="start_date" style="max-width:180px;"> 
+                <span class="details-dash">-</span>
+                <input type="date" class="details-input details-date" id="end-date" name="end_date" style="max-width:180px;">
+            </div>
+            <div class="details-label-row">
+                <span class="details-label">START DATE</span>
+                <span class="details-label">END DATE</span>
+            </div>
+        </div>
+
+        <div class="details-context" style="color: #1976d2; margin-bottom: 10px;">
+            <span><strong>Station:</strong> {{ activity.station }}</span> |
+            <span><strong>Section:</strong> {{ activity.section }}</span> |
+            <span><strong>Type:</strong> {{ activity.type }}</span> |
+            <span><strong>Appointment Date:</strong> {{ activity.start_date }}</span>
+        </div>
+        {% if not can_upload %}
+            <div style="color: #d32f2f; font-weight: bold; margin-bottom: 20px;">You can only submit photos on or after your appointment date ({{ activity.start_date }}).</div>
+        {% endif %}
+        <form action="" method="post" enctype="multipart/form-data" class="photos-form">
+            {% csrf_token %}
+            <div class="photos-upload-section">
+                <label for="photos" class="submit-btn">Choose Photos</label>
+                <input type="file" id="photos" name="photos" accept="image/*" multiple required {% if not can_upload %}disabled{% endif %}>
+                <div style="font-size:0.9em; color:#888; margin-bottom:12px;">Hold Ctrl (Windows) or Cmd (Mac) to select multiple files.</div>
+                <div id="photo-preview" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"></div>
+            </div>
+            <button type="submit" class="submit-btn" {% if not can_upload %}disabled style="background:#aaa;cursor:not-allowed;"{% endif %}>Submit Activity Photos</button>
+        </form>
+
+    </div>
+    <script src="{% static 'js/dates.js' %}"></script>
+    <script src="{% static 'js/photos.js' %}"></script>
+</body>
+</html>

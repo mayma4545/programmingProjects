@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <meta charset="UTF-8" />
+    <title>Activity Submitted</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'img/pagasa-logo.png' %}">
+    <style>
+      .modal-bg {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.45); z-index: 9999; display: flex; align-items: center; justify-content: center;
+      }
+      .modal {
+        background: #fff; color: #1976d2; border-radius: 18px; padding: 32px 32px 24px 32px; box-shadow: 0 8px 32px rgba(25,118,210,0.18);
+        min-width: 320px; max-width: 90vw; text-align: center; position: relative;
+      }
+      .modal h2 { color: #1976d2; margin-bottom: 8px; }
+      .modal .code-box {
+        font-size: 2em; font-weight: bold; color: #1976d2; background: #e3f2fd; border-radius: 12px; padding: 12px 0; margin: 18px 0;
+        letter-spacing: 2px;
+      }
+      .modal .modal-btns { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
+      .modal .submit-btn { min-width: 120px; }
+    </style>
+</head>
+<body>
+    <div class="modal-bg">
+      <div class="modal" id="review-modal">
+        <h2>Activity Submitted!</h2>
+        <p>Your unique code:</p>
+        <div class="code-box" id="unique-code">{{ code }}</div>
+        <p>Save this code to search, update remarks, or add photos to your activity in the future.</p>
+        <div class="modal-btns">
+          <button class="submit-btn" id="download-pdf">Download PDF</button>
+          <button class="submit-btn" id="screenshot-btn">Screenshot</button>
+          <a href="/" class="submit-btn" style="text-decoration:none;">Back to Home</a>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      document.getElementById('download-pdf').onclick = function() {
+        const code = document.getElementById('unique-code').textContent;
+        const doc = new window.jspdf.jsPDF();
+        doc.setFontSize(22);
+        doc.text('Your Activity Code', 20, 30);
+        doc.setFontSize(32);
+        doc.setTextColor(25, 118, 210);
+        doc.text(code, 20, 60);
+        doc.setFontSize(14);
+        doc.setTextColor(0,0,0);
+        doc.text('Use this code to edit or add photos to your activity later.', 20, 80);
+        doc.save('ActivityCode.pdf');
+      };
+      document.getElementById('screenshot-btn').onclick = function() {
+        html2canvas(document.getElementById('review-modal')).then(canvas => {
+          const link = document.createElement('a');
+          link.download = 'ActivityCode.png';
+          link.href = canvas.toDataURL();
+          link.click();
+        });
+      };
+    </script>
+</body>
+</html>

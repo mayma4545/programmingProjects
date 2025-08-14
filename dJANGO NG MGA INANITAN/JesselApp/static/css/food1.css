@@ -1,0 +1,99 @@
+.container{
+    display: flex;
+    /* border: 1px solid red; */
+
+    height: 90vh;
+}
+
+.cuteimg{
+    margin-top: 50px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150;
+    height: 150px;
+}
+.left, .right{
+    position: relative;
+    width: 50%;
+    /* border: 1px solid red; */
+
+}
+
+.headerText{
+    margin-top: 10px;
+    text-align: center;
+}
+.listContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* border: 1px solid green; */
+    height: 90%;
+    overflow: hidden;
+    overflow-y: scroll;
+    scrollbar-width: none;
+
+}
+.food{
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    align-items: center;
+    min-height: 60px;
+    border: 1px solid blue;
+    padding-inline: 10px;
+    border-radius: 10px;
+}
+.left{
+    border-right:1px solid rgb(42, 41, 41);
+}
+.food h1{
+    font-size: 1.1rem;
+}
+.des{
+    font-size: 0.8rem;
+
+}
+
+.food button{
+    background-color: red;
+    padding: 10px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+.food input{
+    display: none;
+}
+
+.inputContainer{
+    /* border:1px solid red ; */
+    width: 70%;
+    margin-bottom: 10px;
+}
+.inputContainer input, textarea{
+    width: 100%;
+    padding:10px;
+    font-size: 1rem;
+}
+.dis{
+    display: none;
+}
+
+.btn{
+    padding: 10px;
+    width: 150px;
+    background-color: rgb(59, 189, 148);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 10px;
+}
+.right h1{
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}

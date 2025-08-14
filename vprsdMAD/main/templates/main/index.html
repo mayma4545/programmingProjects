@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPRSD Activities</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/pagasa-logo.png' %}">
+
+</head>
+                                                        
+<body>
+  <div class="navbar">
+        <a href="{% url 'sitecreator' %}">ABOUT SITE</a>
+        <div id="datetime" style="font-size: 1.1em; font-weight: 500;"></div>
+    </div>
+  <div class="container">
+    <div class="header-banner">
+      <img src="{% static 'img/pagasa-logo.png' %}" alt="PAGASA Logo" width="100">
+      <div class="header-text">
+        <h1>PAGASA <span class="year">2025</span></h1>
+        <h2>VPRSD ACTIVITIES</h2>
+        <p class="subtitle">MONTHLY ACTIVITY DOCUMENTATION</p>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <p><strong>Welcome to the 2024 VPRSD Monthly Activities Documentation!</strong></p>
+      <ol>
+        <li>At the start of each month:<br> - Input all scheduled activities for the month.</li>
+        <li>After completing an activity:<br> - Return to this form and update the entry with key details, outcomes, or remarks.</li>
+        <li>For any additional or unscheduled activities:<br> - Log them in the form as new entries.</li>
+      </ol>
+    </div>
+
+    <div class="station-section">
+      <div class="station-label">STATION</div>
+      <div class="station-value">
+        <select id="station-select" class="details-input details-full" name="station"></select>
+      </div>
+      <div class="section-label">SECTION</div>
+    </div>
+
+    <div class="cards">
+      <a href="{% url 'forecasting' %}" class="card section-link" data-section="FORECASTING">FORECASTING</a>
+      <a href="{% url 'observation' %}" class="card section-link" data-section="OBSERVATION">OBSERVATION</a>
+      <a href="{% url 'engineering' %}" class="card section-link" data-section="ENGINEERING">ENGINEERING</a>
+      <a href="{% url 'planning' %}" class="card section-link" data-section="PLANNING">PLANNING</a>
+    </div>
+
+    <div class="search-code-box" style="margin: 32px auto 0 auto; max-width: 350px;">
+      <form action="{% url 'search_code' %}" method="post" style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+        {% csrf_token %}
+        <input type="text" name="search_code" class="details-input details-full" placeholder="Enter your unique code" style="text-align:center; font-size:1.1em;" required>
+        <button type="submit" class="submit-btn">Search</button>
+      </form>
+    </div>
+  </div>
+
+ 
+  <script src="{% static 'js/script.js' %}"></script>
+  <script src="{% static 'js/dates.js' %}"></script>
+
+</body>
+</html>

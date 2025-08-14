@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block link %}
+    <link rel="stylesheet" href="{% static 'css/food1.css' %}">
+    {% endblock  %}
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+        <div class="container">
+            <div class="left">
+               <h1 class='headerText'>Food List</h1>
+               <div class="listContainer">
+                   {% for food in foods %}
+                   <div class="food">
+                        <div>
+                            <h1>{{food.foodName}}</h1>
+                            <p class='des'>{{food.description}}</p>
+                        </div>
+                        <form action="{% url 'food' %}" method="post">
+                            <input type="text" name='foodId' value="{{food.id}}">
+                            <input type="text" name='action' value="delete">
+                            <button>Delete</button>
+                        </form>
+                  </div>       
+                   {% endfor %}         
+                            
+               </div>
+            </div>
+            <div class="right">
+                <img class='cuteimg' src="{% static 'images/food.gif' %}" alt="">
+                <h1>Add another favorite food.</h1>
+                <form action="{% url 'food' %}" method="post">
+                    <input class='dis' type="text" name='action' value='add'>
+                    <div class="listContainer">
+                        <div class="inputContainer">
+                            <label for="foodName">Food name:</label>
+                            <input type="text" name='foodName' required>
+                        </div>
+                        <div class="inputContainer">
+                            <label for="description">Why you like it?</label>
+                            <Textarea name='description' required></Textarea>
+                        </div>
+                        <button class='btn'>Add</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    {% endblock  %}
+</body>
+</html>

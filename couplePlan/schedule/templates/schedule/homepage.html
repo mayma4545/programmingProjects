@@ -1,0 +1,47 @@
+{% extends "layout1.html" %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/homepage.css' %}">
+{% endblock %}
+
+{% block title %}
+    homepage
+{% endblock %}
+
+{% block content %}
+    {% if not jowa %}
+        <div class="noJowaWarning">
+            <h1>Wala kang jowa</h1>
+        </div>
+    {% endif %}
+
+    {% if jowa   %}
+        <div class="headMessage">
+            <h1 class='head-message-text'>Choose your request</h1>
+        </div>
+        <div class="h1"></div>
+        <div class="categories">
+            <div class="box">
+                <h1>Gala</h1>
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo consequatur facilis dolorum non doloremque aspernatur asperiores quas autem officia expedita?</p>
+                </div>
+                <a href="{% url 'galaViews'%}">Go</a>
+                <img src="{% static 'images/COUPLE.jpeg'%}" alt="">
+                <div class="overlay"></div>
+               
+            </div>
+            <div class="box">
+                <h1>Food Cutie</h1>
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo consequatur facilis dolorum non doloremque aspernatur asperiores quas autem officia expedita?</p>
+                </div>
+                <a href="{% url 'kainViews'%}">Go</a>
+                <img src="{% static 'images/kain.jpeg'%}" alt="">
+                <div class="overlay"></div>
+            </div>
+         
+        </div>
+    {% endif %}
+{% endblock %}

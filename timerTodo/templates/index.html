@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hime</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="leftside">
+            <form  method="post">
+                {% csrf_token %}
+                
+            </form>
+        </div>
+        <div class="rightside">
+
+        </div>
+    </div>
+
+    <script>
+        async function fetchData(){
+            const data = await fetch("http://127.0.0.1:8000/data/")
+            const json = await data.json()
+            console.log(json)
+        }
+        fetchData()
+    </script>
+</body>
+</html>

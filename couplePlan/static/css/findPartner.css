@@ -1,0 +1,151 @@
+body{
+    /* background-color: red;2 */
+    width: 100%;
+    height: 100vh;
+}
+
+.containers{
+    position: absolute;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    /* border: 1px solid rgb(107, 71, 165); */
+    width: 50%;
+    padding:10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* margin: auto; */
+    height: 81vh;
+}
+
+
+.containers .subContainer{
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* height: 50vh; */
+    overflow: hidden;
+}
+
+.subContainer input{
+    padding: 10px;
+    font-size: 1rem;
+    width: 60%;
+    
+}
+
+.result{
+    margin-top: 10px;
+    width: 60%;
+    /* border: 1px solid red; */
+    overflow: hidden;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    height: 100%;
+}
+.each{
+    position: relative;
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    background-color: rgb(174, 91, 233);
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}   
+
+.each h2{
+    font-size: 0.9rem;
+    margin-right: 10px;
+    color: white;
+}
+.each img{
+    width: 50px;
+    height: 50px;
+    border-radius: 100px;
+    margin-right: 5px;
+    
+}
+
+.each button{
+    position: absolute;
+    right:20px;
+    padding: 5px;
+
+}
+#btnOpenModal{
+    position: absolute;
+    padding: 15px;
+    margin: 40px;
+    background-color: blueviolet;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.overlay{
+    position: absolute;
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1 ;
+}
+.modal{
+    padding: 10px;
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 50%;
+    height: 60vh;
+    border: 1px solid black;
+    z-index: 2;
+    background-color: aliceblue;
+    border-radius: 10px;
+    overflow: hidden;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+.modal h2{
+    font-size: 1rem;
+}
+.modal #closeModal{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.invites{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;    
+    /* border: 1px solid red; */
+}
+.invite{
+    margin: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    /* border: 1px solid red; */
+    border-radius: 5px;
+    width: 70%;
+    background-color: rgb(90, 160, 90);
+}
+.invite h1{
+    font-size: 1rem;
+}
+.invite button{
+    padding: 5px;
+
+}

@@ -1,0 +1,36 @@
+.container{
+    flex: 1;
+    border: 1px solid red;
+    height: 100vh;
+    overflow: scroll;
+}
+.container h1{
+    font-size: 1.2rem;
+    text-align: center;
+    margin-top: 10px;
+}
+
+table{
+    border: 1px solid rgb(64, 63, 63);
+    width: 90%;
+    position:relative;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 10px;
+    min-height: 10px;
+    overflow: hidden;
+}
+th, td{
+    padding: 10px;
+}
+.ids{
+    display: none;
+}
+form button{
+    padding-inline: 15px;
+    padding-block: 10px;
+    background-color: rgb(143, 31, 31);
+    color: white;
+    border: none;
+    border-radius: 10px;
+}

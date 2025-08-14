@@ -1,0 +1,60 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    flex: 1;
+    border: 1px solid red;
+
+}
+h1{
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1.4rem;
+}
+form{
+    /* border: 1px solid red; */
+    width: 50%;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.inputContainer{
+    width: 100%;
+    margin-bottom: 15px;
+}
+.inputContainer input{
+    width: 100%;
+    padding: 10px;
+}
+.inputContainer select{
+    padding: 10px;
+}
+form button{
+    padding: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.success{
+    position: relative;
+    top: 0;
+    width: 100%;
+    background-color: rgb(33, 133, 76);
+    padding: 10px;
+    transition: all ease 100ms;
+    animation: begin 1s normal ;
+}
+.success h2{
+    font-size: 1rem;
+    color: white;
+}
+
+@keyframes begin {
+   from{top: -6%;}
+   to{top:0%}
+}
+.im{
+    background-color: rgb(194, 15, 15)!important;
+}

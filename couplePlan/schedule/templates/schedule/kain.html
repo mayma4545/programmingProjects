@@ -1,0 +1,106 @@
+{% extends "layout1.html" %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/kain.css' %}">
+{% endblock%}
+
+{% block title%}
+    kain tayo
+{% endblock %}
+
+{% block content %}
+    <h1>Let's Eat!</h1>
+    <p style="display:none" id="id">{{ id }}</p>
+    <div class="container">
+        <div class="fields">
+            <img src="{% static 'images/eatwell2.gif' %}" alt="">
+            <div class="inputContainer">
+                <label for="place">Category</label>
+                <select name="foodType" id="selectList" required>
+                    <option selected disabled>Type of Food</option>
+                    <option value="junk foods">Junk Foods</option>
+                    <option value="street foods">Street Food</option>
+                </select>
+            </div>
+            <div class="selectedFoods" id='selectedFoods'>
+                <h2>Selected Food:</h2>
+            </div>
+            <div class="inputContainer">
+                <label for="place">when</label>
+                <input type="date" name="when" id="when" required>
+            </div>
+            <div class="inputContainer">
+                <label for="place">Message</label>
+                <input type="text" name="message" id="message" required>
+            </div>
+           
+            <button class="btn" id="btn1">Submit request</button>
+        </div>  
+        <div class="foods" id="foodContainer">
+            <h1 class="food-text" id="foodTypeText">Foods</h1>
+            <div class="foodType dead-food" id="junkFood">
+                <div class="food">
+                    <img src="{% static 'images/bawang.webp' %}" alt="">
+                    <h1>Boy bawang</h1>
+                    <input type="checkbox" name="" id="" >
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/chippy.webp' %}" alt="">
+                    <h1>Chippy</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/clover.webp' %}" alt="">
+                    <h1>Clover Chips</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/ding.jpg' %}" alt="">
+                    <h1>Ding Dong</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/oi.jpeg' %}" alt="">
+                    <h1>Oishi</h1>
+                </div>
+   
+            </div>
+            {% comment %} end of junk food {% endcomment %}
+
+            <div class="foodType dead-food" id="streetFood">
+                <div class="food">
+                    <img src="{% static 'images/balut.webp' %}" alt="">
+                    <h1>Balut</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/bannaq.webp' %}" alt="">
+                    <h1>Banana Q / Kamote Q</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/fishball.webp' %}" alt="">
+                    <h1>Fishball</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/isaw.webp' %}" alt="">
+                    <h1>Isaw (fork & Chicken)</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/kwek.webp' %}" alt="">
+                    <h1>Kwek Kwek</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/lugaw.webp' %}" alt="">
+                    <h1>Lugaw</h1>
+                </div>
+                <div class="food">
+                    <img src="{% static 'images/bbq.webp' %}" alt="">
+                    <h1>Pork BBQ</h1>
+                </div>
+   
+            </div>
+            {% comment %} end of street food {% endcomment %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'js/kain.js' %}"></script>
+{% endblock %}

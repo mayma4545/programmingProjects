@@ -1,0 +1,202 @@
+{% extends "layout1.html" %}
+{% load static %}
+
+    {% block link %}
+        <link rel="stylesheet" href="{% static 'css/request1.css'%}">
+    {% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1 id="userId" style="display: none;">{{id}}</h1>
+        <select style="padding: 10px; font-size: 1rem;" class="select2" id="select1">
+            <option value="you">Your request</option>
+            
+            
+            {% if jowa.gender == "female" %}
+                <option selected value="them">Her request</option>
+            {% endif %}
+            {% if jowa.gender == "male" %}
+                <option selected value="them">His request</option>
+            {% endif %}
+
+        </select>
+       
+
+    <div class="tableContainer">
+        <h1>Gala request</h1>
+        <table>
+            <thead>
+                <th>Location</th>
+                <th>When</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Date Created</th>
+                <th>Action</th>
+            </thead>
+            <tbody id = "tbody">
+            </tbody>
+            
+        </table>
+    </div>
+
+    <div class="tableContainer">
+        <h1>Food request</h1>
+        <table>
+            <thead>
+                <th>category</th>
+                <th>When</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Foods</th>
+                <th>Date Created</th>
+                <th>Action</th>
+            </thead>
+            <tbody id = "tbody2">
+            </tbody>
+            
+        </table>
+    </div>
+    </div>
+{% endblock %}
+{% block script %}
+    {% comment %} <script src="{% static 'js/request.js' %}"></script> {% endcomment %}
+    <script>
+        const userId = document.getElementById("userId")
+        const container = document.getElementById("container")
+        const tbody = document.getElementById("tbody")
+        const tbody2 = document.getElementById("tbody2")
+       let isYou = "them"
+        const hosts = "http://192.168.36.220:8000"
+        function displayGala(arr) {
+            tbody.innerHTML = ''
+    arr.forEach((element, i) => {
+        const child = document.createElement("tr");
+
+        let acceptButton = '';
+        let rejectOrDelete = ''
+        if (element.status == 'pending') {
+            acceptButton = `<button style='display:${isYou == "you" ? "none" : "inline"}' isAccept='true' class='accept-btn' id='acceptBtn${element.id}'>Accept</button>`;
+        }
+
+        child.innerHTML = `
+            <td>${i + 1}. ${element.location}</td>
+            <td>${element.when}</td>
+            <td>${element.message}</td>
+            <td>${element.status}</td>
+            <td>${element.date}</td>
+            <td button="true">
+                ${acceptButton} 
+                <button isAccept="false" class="reject-btn" id="rejectBtn${element.id}">Delete</button>
+            </td>
+        `;
+
+        tbody.appendChild(child);
+
+        if (acceptButton) {
+            document.getElementById(`acceptBtn${element.id}`).addEventListener("click", (e) => {
+                e.preventDefault();
+                accept(`${hosts}/api/accept/`, {'id': element.id, type:'gala'})
+            });
+        }
+
+
+        document.getElementById(`rejectBtn${element.id}`).addEventListener("click", (e) => {
+            e.preventDefault();
+            const conf = confirm("Are you really sure?")
+            if(conf) accept(`${hosts}/api/delete/`, {'id': element.id, type:'gala'})
+        });
+    });
+}
+
+async function accept(url, body){
+    const result = await fetch(url, {
+        method:"POST",
+        headers:{
+            'Content-Type': 'application/json'
+        },
+        body:JSON.stringify(body)
+    })
+    fetchRequest(isYou)
+}
+
+function displayPagkain(arr) {
+        tbody2.innerHTML = ''
+    arr.forEach((element, i) => {
+    
+        const child = document.createElement("tr");
+
+        let acceptButton = '';
+        if (element.status == 'pending') {
+            acceptButton = `<button style='display:${isYou == "you" ? "none" : "inline"}' isAccept='true' class='accept-btn' id='acceptBtn${element.id}'>Accept</button>`;
+        }
+        child.innerHTML = `
+            <td>${i + 1}. ${element.foodType}</td>
+            <td>${element.when}</td>
+            <td>${element.message}</td>
+            <td>${element.status}</td>
+            <td>${element.foods.replace(/[\[\]"]+/g, '').replace(/\s*,\s*/g, ', ')}</td>
+            <td>${element.date}</td>
+            <td  button="true">
+                ${acceptButton} 
+                <button isAccept="false" class="reject-btn" id="rejectBtn${element.id}">Delete</button>
+            </td>
+        `;
+
+        tbody2.appendChild(child);
+
+        if (acceptButton) {
+            document.getElementById(`acceptBtn${element.id}`).addEventListener("click", (e) => {
+                e.preventDefault();;
+                accept(`${hosts}/api/accept/`, {'id': element.id, type:'kain'})
+                
+            });
+        }
+
+
+        document.getElementById(`rejectBtn${element.id}`).addEventListener("click", (e) => {
+            e.preventDefault();
+            const conf = confirm(`Are you sure, you want to delete this record?`)
+            if(conf) accept(`${hosts}/api/delete/`, {'id': element.id, type:'kain'})
+        });
+    });
+}
+
+        
+        async function fetchRequest(you) {
+            const result = await fetch(`${hosts}/api/request`, {method: 'GET',
+                headers:{
+                    'Content-Type': 'application/json'
+                }
+            })
+            const json = await result.json()
+            print(json)
+           if(you === "you"){
+                isYou = "you"
+                displayGala(json.gala.filter(a=> a.isDone !== true && a.From_id == userId.innerText))
+                displayPagkain(json.kain.filter(a=> a.isDone !== true && a.From_id == userId.innerText))
+           }else{
+             isYou = "them"
+            displayGala(json.gala.filter(a=> a.isDone !== true && a.From_id != userId.innerText))
+            displayPagkain(json.kain.filter(a=> a.isDone !== true && a.From_id != userId.innerText))
+           
+           }
+            console.log(json.kain[0].From_id)
+            console.log(userId.innerText)
+            console.log(userId.innerText == json.kain[0].From_id)
+        //     json.kain.forEach(element => {
+        //         console.log(JSON.parse(element.foods))
+            // });
+        }
+        
+            fetchRequest("them")
+    document.getElementById("select1").addEventListener("change", e=>{
+        
+        if(e.target.value == "you"){
+            fetchRequest("you")
+        }else{
+            fetchRequest("them")
+        }
+    })
+    </script>
+{% endblock %}
+

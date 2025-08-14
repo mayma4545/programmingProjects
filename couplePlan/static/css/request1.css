@@ -1,0 +1,102 @@
+@font-face {
+    font-family: 'promtMid';
+    src: url('./../fonts/prompt/Prompt-Bold.ttf');
+}
+@font-face {
+    font-family: 'work';
+    src: url('./../fonts//WorkSans-Regular.ttf');
+}
+
+body{
+    
+}
+.container{
+    width: 100%;    
+    height: 100vh;
+    padding: 10px;
+}
+
+.header-text{
+    font-family: 'promtMid';
+    color: rgb(48, 47, 47);
+    font-size: 1.2rem;
+    
+}
+
+.tableContainer{
+    position: relative;
+    width: 80%;
+    height: auto;
+    /* border: 1px solid red; */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 20px;
+}
+.tableContainer h1{
+    text-align: center;
+    font-size: 1.5rem;
+    font-family: 'promtMid';
+    margin-bottom: 20px;
+    color: rgb(42, 42, 42); 
+}
+.tableContainer table{
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid rgb(138, 137, 137);
+}
+
+.tableContainer table thead{
+  
+}
+.tableContainer table thead th{
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+    background-color: rgb(215, 211, 211);
+    color: rgb(48, 47, 47);
+
+}
+.tableContainer table tbody{
+    
+}
+.tableContainer table tbody tr{
+    padding: 10px;
+
+}
+
+.tableContainer table tbody tr:nth-child(even){
+    background-color: rgb(129, 189, 192);
+}
+
+.tableContainer table tbody tr td{
+    font-size: 0.9rem;
+    padding: 10px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 17%;
+    white-space: wrap;
+    text-align: left;
+    color: rgb(37, 36, 36);
+    font-family: 'work';
+}
+
+td button{
+    padding:8px;
+    border-radius: 5px;
+    border: 1px solid rgb(108, 107, 107);
+}
+
+button[isAccept = "true"]{
+    background-color: rgb(43, 148, 33);
+    color: white;
+}
+
+button[isAccept = "false"]{
+    background-color: rgb(172, 60, 34);
+    color: white;
+}
+
+td[button = "true"]{
+   max-width: auto!important;
+}
+

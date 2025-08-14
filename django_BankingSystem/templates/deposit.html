@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/withdraw.css' %}">
+{% endblock  %}
+
+{% block content %}
+    <div class="container">
+        {% if notEnough %}
+        <div class="success">
+            <h2>Not enough balance. </h2>
+            <h2>Current balance: {{balance}}</h2>
+        </div>
+          {% endif %}
+          {% if isNoAcc %}
+        <div class="success">
+            <h2>Invalid Account Number. </h2>
+        </div>
+          {% endif %}
+          {% if isSuccess %}
+          <div class="success im">
+              <h2>Transaction Success </h2>
+              <h2>Current Balance: {{balance}}</h2>
+          </div>
+            {% endif %}
+        <h1>Deposit</h1>
+        <form method="post">
+            <input class='hide' type="text" name='transactionType' value='deposit'>
+            <div class="inputContainer">
+                <label for="accountNumber">Accout Number:</label>
+                <input type="number" name='accountNumber' required>
+            </div>
+            <div class="inputContainer">
+                <label for="accountNumber">Amount:</label>
+                <input type="number" name='amount' required>
+            </div>
+            <button>Deposit</button>
+        </form>
+    </div>
+{% endblock  %}
